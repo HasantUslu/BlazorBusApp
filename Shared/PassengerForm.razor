@@ -1,0 +1,34 @@
+@using BlazorBusApp.Data
+
+<div class="passenger-form">
+    <h5>Koltuk @PassengerModel.SeatNumber için Yolcu Bilgileri</h5>
+    <div class="form-row">
+        <div class="form-group">
+            <label>Ad:</label>
+            <InputText @bind-Value="PassengerModel.FirstName" />
+        </div>
+        <div class="form-group">
+            <label>Soyad:</label>
+            <InputText @bind-Value="PassengerModel.LastName" />
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="form-group">
+            <label>TC Kimlik No:</label>
+            <InputText @bind-Value="PassengerModel.TcKimlik" />
+        </div>
+        <div class="form-group">
+            <label>Telefon:</label>
+            <InputText @bind-Value="PassengerModel.Phone" />
+        </div>
+    </div>
+    <div class="form-group full-width">
+        <label>E-posta:</label>
+        <InputText @bind-Value="PassengerModel.Email" />
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public Passenger PassengerModel { get; set; } = new();
+}

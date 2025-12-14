@@ -1,0 +1,81 @@
+@page "/confirmation/{PnrCode}"
+@using BlazorBusApp.Data
+
+@inject Blazored.LocalStorage.ILocalStorageService LocalStorage
+
+
+<div class="confirmation-box">
+    <h2>Rezervasyon Başarılı!</h2>
+    <p>Biletiniz başarıyla oluşturulmuştur.</p>
+    
+    <div class="pnr-code">
+        Rezervasyon Kodunuz (PNR):
+        <strong>@PnrCode</strong>
+    </div>
+
+    <div id="confirmation-details">
+        @if (isLoading)
+        {
+            <p>Rezervasyon detayı yükleniyor...</p>
+        }
+        else if (reservation == null)
+        {
+            <p>Bu rezervasyona ait detay bulunamadı.</p>
+        }
+        else
+        {
+            <h3>Rezervasyon Özeti</h3>
+            <p>
+                <strong>@reservation.SelectedTrip?.Company</strong><br>
+                @reservation.SelectedTrip?.DepartureCity &rarr; @reservation.SelectedTrip?.ArrivalCity<br>
+                Tarih: @reservation.SelectedTrip?.DepartureTime.ToString("dd.MM.yyyy HH:mm")
+            </p>
+            <p><strong>Koltuklar:</strong> @string.Join(", ", reservation.SelectedSeatNumbers)</p>
+            <p><strong>Toplam Tutar:</strong> @reservation.TotalPrice.ToString("F2") TL</p>
+            <hr>
+            <h5>Yolcular</h5>
+            @foreach (var p in reservation.Passengers)
+            {
+                <p>@p.FirstName @p.LastName (@p.TcKimlik)</p>
+            }
+        }
+    </div>
+    
+    <a href="/" class="btn-select">Yeni Arama</a>
+</div>
+
+@code {
+    [Parameter]
+    public string PnrCode { get; set; } = "";
+
+    private Reservation? reservation;
+    private bool isLoading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var allReservations = await LocalStorage.GetItemAsync<List<Reservation>>("allBusReservations");
+
+            if (allReservations != null)
+            {
+                foreach (var res in allReservations)
+                {
+                    if (res.ReservationCode == PnrCode)
+                    {
+                        reservation = res;
+                        break;
+                    }
+                }
+            }
+        }
+        catch
+        {
+            reservation = null;
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+}

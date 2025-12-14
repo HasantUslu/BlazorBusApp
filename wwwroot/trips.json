@@ -1,0 +1,436 @@
+[
+  {
+    "id": "101",
+    "company": "Kamil Koç",
+    "departureCity": "İstanbul",
+    "arrivalCity": "Ankara",
+    "departureTime": "2025-11-20T09:00:00",
+    "price": 750,
+    "busType": "2+1",
+    "seats": 36
+
+  },
+  {
+    "id": "102",
+    "company": "Metro Turizm",
+    "departureCity": "İstanbul",
+    "arrivalCity": "Ankara",
+    "departureTime": "2025-11-20T11:30:00",
+    "price": 720,
+    "busType": "2+2",
+    "seats": 40
+
+  },
+  {
+    "id": "103",
+    "company": "Pamukkale",
+    "departureCity": "Ankara",
+    "arrivalCity": "İzmir",
+    "departureTime": "2025-11-20T10:00:00",
+    "price": 800,
+    "busType": "2+1",
+    "seats": 38
+    
+  },
+  {
+    "id": "104",
+    "company": "Kamil Koç",
+    "departureCity": "İstanbul",
+    "arrivalCity": "İzmir",
+    "departureTime": "2025-11-20T13:00:00",
+    "price": 950,
+    "busType": "2+1",
+    "seats": 36
+  },
+  {
+    "id": "105",
+    "company": "Anadolu Ulaşım",
+    "departureCity": "Antalya",
+    "arrivalCity": "Bursa",
+    "departureTime": "2025-11-20T08:00:00",
+    "price": 600,
+    "busType": "2+2",
+    "seats": 40
+  },
+  {
+    "id": "106",
+    "company": "Ali Osman Ulusoy",
+    "departureCity": "İstanbul",
+    "arrivalCity": "Trabzon",
+    "departureTime": "2025-11-20T21:00:00",
+    "price": 1400,
+    "busType": "2+1",
+    "seats": 38
+  },
+  {
+    "id": "107",
+    "company": "Pamukkale",
+    "departureCity": "Ankara",
+    "arrivalCity": "Antalya",
+    "departureTime": "2025-11-20T12:00:00",
+    "price": 680,
+    "busType": "2+1",
+    "seats": 38
+  },
+  {
+    "id": "108",
+    "company": "Batı Antalya",
+    "departureCity": "İzmir",
+    "arrivalCity": "Antalya",
+    "departureTime": "2025-11-20T14:00:00",
+    "price": 550,
+    "busType": "2+2",
+    "seats": 40
+    
+  },
+  {
+    "id": "109",
+    "company": "Lüks Adana",
+    "departureCity": "Adana",
+    "arrivalCity": "Ankara",
+    "departureTime": "2025-11-20T09:30:00",
+    "price": 650,
+    "busType": "2+1",
+    "seats": 36
+  },
+  {
+    "id": "110",
+    "company": "Kamil Koç",
+    "departureCity": "Bursa",
+    "arrivalCity": "Ankara",
+    "departureTime": "2025-11-20T10:30:00",
+    "price": 500,
+    "busType": "2+1",
+    "seats": 38
+  },
+  {
+    "id": "201",
+    "company": "Kamil Koç",
+    "departureCity": "İstanbul",
+    "arrivalCity": "Ankara",
+    "departureTime": "2025-11-21T09:00:00",
+    "price": 750,
+    "busType": "2+1",
+    "seats": 36
+  },
+  {
+    "id": "202",
+    "company": "Metro Turizm",
+    "departureCity": "İstanbul",
+    "arrivalCity": "Ankara",
+    "departureTime": "2025-11-21T11:30:00",
+    "price": 720,
+    "busType": "2+2",
+    "seats": 40
+  },
+  {
+    "id": "203",
+    "company": "Pamukkale",
+    "departureCity": "Ankara",
+    "arrivalCity": "İzmir",
+    "departureTime": "2025-11-21T10:00:00",
+    "price": 810,
+    "busType": "2+1",
+    "seats": 38
+  },
+  {
+    "id": "205",
+    "company": "Anadolu Ulaşım",
+    "departureCity": "Antalya",
+    "arrivalCity": "Bursa",
+    "departureTime": "2025-11-21T08:00:00",
+    "price": 610,
+    "busType": "2+2",
+    "seats": 40
+  },
+  {
+    "id": "206",
+    "company": "Ali Osman Ulusoy",
+    "departureCity": "İstanbul",
+    "arrivalCity": "Trabzon",
+    "departureTime": "2025-11-21T21:00:00",
+    "price": 1400,
+    "busType": "2+1",
+    "seats": 38
+  },
+  {
+    "id": "207",
+    "company": "Pamukkale",
+    "departureCity": "Ankara",
+    "arrivalCity": "Antalya",
+    "departureTime": "2025-11-21T12:00:00",
+    "price": 680,
+    "busType": "2+1",
+    "seats": 38
+    
+  },
+  {
+    "id": "301",
+    "company": "Kamil Koç",
+    "departureCity": "İstanbul",
+    "arrivalCity": "Ankara",
+    "departureTime": "2025-11-22T09:00:00",
+    "price": 755,
+    "busType": "2+1",
+    "seats": 36
+  },
+  {
+    "id": "303",
+    "company": "Pamukkale",
+    "departureCity": "Ankara",
+    "arrivalCity": "İzmir",
+    "departureTime": "2025-11-22T10:00:00",
+    "price": 820,
+    "busType": "2+1",
+    "seats": 38
+  },
+  {
+    "id": "306",
+    "company": "Metro Turizm",
+    "departureCity": "İstanbul",
+    "arrivalCity": "Antalya",
+    "departureTime": "2025-11-22T22:00:00",
+    "price": 1100,
+    "busType": "2+1",
+    "seats": 38
+    
+  },
+  {
+    "id": "308",
+    "company": "Batı Antalya",
+    "departureCity": "İzmir",
+    "arrivalCity": "Antalya",
+    "departureTime": "2025-11-22T14:00:00",
+    "price": 550,
+    "busType": "2+2",
+    "seats": 40
+  },
+  {
+    "id": "309",
+    "company": "Lüks Adana",
+    "departureCity": "Adana",
+    "arrivalCity": "Ankara",
+    "departureTime": "2025-11-22T09:30:00",
+    "price": 655,
+    "busType": "2+1",
+    "seats": 36
+    
+  },
+  {
+    "id": "310",
+    "company": "Kamil Koç",
+    "departureCity": "Bursa",
+    "arrivalCity": "Ankara",
+    "departureTime": "2025-11-22T10:30:00",
+    "price": 500,
+    "busType": "2+1",
+    "seats": 38
+    
+  },
+  {
+    "id": "401",
+    "company": "Kamil Koç",
+    "departureCity": "İstanbul",
+    "arrivalCity": "Ankara",
+    "departureTime": "2025-11-23T09:00:00",
+    "price": 760,
+    "busType": "2+1",
+    "seats": 36
+  },
+  {
+    "id": "402",
+    "company": "Metro Turizm",
+    "departureCity": "İstanbul",
+    "arrivalCity": "Ankara",
+    "departureTime": "2025-11-23T11:30:00",
+    "price": 730,
+    "busType": "2+2",
+    "seats": 40
+    
+  },
+  {
+    "id": "403",
+    "company": "Pamukkale",
+    "departureCity": "Ankara",
+    "arrivalCity": "İzmir",
+    "departureTime": "2025-11-23T10:00:00",
+    "price": 820,
+    "busType": "2+1",
+    "seats": 38
+  },
+  {
+    "id": "406",
+    "company": "Ali Osman Ulusoy",
+    "departureCity": "İstanbul",
+    "arrivalCity": "Trabzon",
+    "departureTime": "2025-11-23T21:00:00",
+    "price": 1410,
+    "busType": "2+1",
+    "seats": 38
+  },
+  {
+    "id": "407",
+    "company": "Pamukkale",
+    "departureCity": "Ankara",
+    "arrivalCity": "Antalya",
+    "departureTime": "2025-11-23T12:00:00",
+    "price": 690,
+    "busType": "2+1",
+    "seats": 38
+  },
+  {
+    "id": "501",
+    "company": "Kamil Koç",
+    "departureCity": "İstanbul",
+    "arrivalCity": "Ankara",
+    "departureTime": "2025-11-24T09:00:00",
+    "price": 760,
+    "busType": "2+1",
+    "seats": 36
+    
+  },
+  {
+    "id": "503",
+    "company": "Pamukkale",
+    "departureCity": "Ankara",
+    "arrivalCity": "İzmir",
+    "departureTime": "2025-11-24T10:00:00",
+    "price": 820,
+    "busType": "2+1",
+    "seats": 38
+  },
+  {
+    "id": "505",
+    "company": "Anadolu Ulaşım",
+    "departureCity": "Antalya",
+    "arrivalCity": "Bursa",
+    "departureTime": "2025-11-24T08:00:00",
+    "price": 610,
+    "busType": "2+2",
+    "seats": 40
+    
+  },
+  {
+    "id": "508",
+    "company": "Batı Antalya",
+    "departureCity": "İzmir",
+    "arrivalCity": "Antalya",
+    "departureTime": "2025-11-24T14:00:00",
+    "price": 560,
+    "busType": "2+2",
+    "seats": 40
+  },
+  {
+    "id": "509",
+    "company": "Lüks Adana",
+    "departureCity": "Adana",
+    "arrivalCity": "Ankara",
+    "departureTime": "2025-11-24T09:30:00",
+    "price": 660,
+    "busType": "2+1",
+    "seats": 36
+  },
+  {
+    "id": "601",
+    "company": "Kamil Koç",
+    "departureCity": "İstanbul",
+    "arrivalCity": "Ankara",
+    "departureTime": "2025-11-25T09:00:00",
+    "price": 760,
+    "busType": "2+1",
+    "seats": 36
+  },
+  {
+    "id": "602",
+    "company": "Metro Turizm",
+    "departureCity": "İstanbul",
+    "arrivalCity": "Ankara",
+    "departureTime": "2025-11-25T11:30:00",
+    "price": 730,
+    "busType": "2+2",
+    "seats": 40
+    
+  },
+  {
+    "id": "603",
+    "company": "Pamukkale",
+    "departureCity": "Ankara",
+    "arrivalCity": "İzmir",
+    "departureTime": "2025-11-25T10:00:00",
+    "price": 820,
+    "busType": "2+1",
+    "seats": 38
+    
+  },
+  {
+    "id": "606",
+    "company": "Ali Osman Ulusoy",
+    "departureCity": "İstanbul",
+    "arrivalCity": "Trabzon",
+    "departureTime": "2025-11-25T21:00:00",
+    "price": 1420,
+    "busType": "2+1",
+    "seats": 38
+  },
+  {
+    "id": "607",
+    "company": "Pamukkale",
+    "departureCity": "Ankara",
+    "arrivalCity": "Antalya",
+    "departureTime": "2025-11-25T12:00:00",
+    "price": 690,
+    "busType": "2+1",
+    "seats": 38
+  },
+  {
+    "id": "610",
+    "company": "Kamil Koç",
+    "departureCity": "Bursa",
+    "arrivalCity": "Ankara",
+    "departureTime": "2025-11-25T10:30:00",
+    "price": 510,
+    "busType": "2+1",
+    "seats": 38
+  },
+  {
+    "id": "701",
+    "company": "Kamil Koç",
+    "departureCity": "İstanbul",
+    "arrivalCity": "Ankara",
+    "departureTime": "2025-11-26T09:00:00",
+    "price": 760,
+    "busType": "2+1",
+    "seats": 36
+  },
+  {
+    "id": "703",
+    "company": "Pamukkale",
+    "departureCity": "Ankara",
+    "arrivalCity": "İzmir",
+    "departureTime": "2025-11-26T10:00:00",
+    "price": 820,
+    "busType": "2+1",
+    "seats": 38
+    
+  },
+  {
+    "id": "705",
+    "company": "Anadolu Ulaşım",
+    "departureCity": "Antalya",
+    "arrivalCity": "Bursa",
+    "departureTime": "2025-11-26T08:00:00",
+    "price": 615,
+    "busType": "2+2",
+    "seats": 40
+  },
+  {
+    "id": "706",
+    "company": "Metro Turizm",
+    "departureCity": "İstanbul",
+    "arrivalCity": "Antalya",
+    "departureTime": "2025-11-26T22:00:00",
+    "price": 1150,
+    "busType": "2+1",
+    "seats": 38
+  }
+]

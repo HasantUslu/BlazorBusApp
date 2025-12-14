@@ -1,0 +1,16 @@
+﻿@using BlazorBusApp.Shared
+
+<Router AppAssembly="@typeof(App).Assembly">
+    <Found Context="routeData">
+        <RouteView RouteData="@routeData" DefaultLayout="@typeof(Shared.MainLayout)" />
+    </Found>
+    <NotFound>
+        <LayoutView Layout="@typeof(Shared.MainLayout)">
+            <div style="text-align: center; padding: 2rem;">
+                <h2>Sayfa Bulunamadı (404)</h2>
+                <p>Aradığınız sayfa mevcut değil.</p>
+                <a href="/" class="btn-select">Ana Sayfaya Dön</a>
+            </div>
+        </LayoutView>
+    </NotFound>
+</Router>

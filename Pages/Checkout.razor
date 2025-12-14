@@ -1,0 +1,119 @@
+@page "/checkout"
+@using BlazorBusApp.Data
+@inject BookingStateService StateService
+@inject NavigationManager NavigationManager
+@inject Blazored.LocalStorage.ILocalStorageService LocalStorage
+
+@if (reservationModel == null || reservationModel.SelectedTrip == null)
+{
+    <p>Yükleniyor veya oturum süresi doldu. Lütfen <a href="/">ana sayfadan</a> tekrar başlayın.</p>
+}
+else
+{
+    <h2>Yolcu Bilgileri</h2>
+    <p>Lütfen seçtiğiniz <strong>@reservationModel.SelectedSeatNumbers.Count adet</strong> koltuk için yolcu bilgilerini girin.</p>
+    
+    <EditForm Model="@reservationModel" OnValidSubmit="HandleValidSubmit">
+        <DataAnnotationsValidator />
+        
+        @if (!string.IsNullOrEmpty(summaryErrorMessage))
+        {
+            <div class="alert-error">@summaryErrorMessage</div>
+        }
+        
+        <div id="passenger-forms-container">
+            @foreach (var passenger in reservationModel.Passengers)
+            {
+                <PassengerForm PassengerModel="passenger" />
+            }
+        </div>
+
+        <hr />
+        <h3>Ödeme</h3>
+        <p>Toplam Tutar: <strong>@reservationModel.TotalPrice.ToString("F2") TL</strong></p>
+
+        <button type="submit" class="btn-complete">
+            Rezervasyonu Tamamla
+        </button>
+    </EditForm>
+}
+
+@code {
+    private Reservation? reservationModel;
+    private string? summaryErrorMessage;
+
+    protected override void OnInitialized()
+    {
+        var trip = StateService.SelectedTrip;
+        var seats = StateService.SelectedSeats;
+
+        if (trip == null || seats == null || seats.Count == 0)
+        {
+            NavigationManager.NavigateTo("/"); 
+            return;
+        }
+
+        reservationModel = new Reservation();
+        reservationModel.SelectedTrip = trip;
+        reservationModel.SelectedSeatNumbers = seats.ToList();
+        reservationModel.TotalPrice = StateService.TotalPrice;
+
+        reservationModel.Passengers = new List<Passenger>();
+        foreach (var seat in reservationModel.SelectedSeatNumbers)
+        {
+            Passenger yeniYolcu = new Passenger();
+            yeniYolcu.SeatNumber = seat;
+            reservationModel.Passengers.Add(yeniYolcu);
+        }
+    }
+
+    private async Task HandleValidSubmit()
+    {
+        summaryErrorMessage = null; 
+        
+        if (reservationModel == null)
+        {
+            return;
+        }
+
+        bool isFormValid = true;
+        foreach (var passenger in reservationModel.Passengers)
+        {
+            if (string.IsNullOrWhiteSpace(passenger.FirstName) ||
+                string.IsNullOrWhiteSpace(passenger.LastName) ||
+                string.IsNullOrWhiteSpace(passenger.TcKimlik) ||
+                string.IsNullOrWhiteSpace(passenger.Email) ||
+                string.IsNullOrWhiteSpace(passenger.Phone))
+            {
+                isFormValid = false;
+                break; 
+            }
+        }
+
+        if (isFormValid == false)
+        {
+            summaryErrorMessage = "Tüm yolcu bilgilerinin eksiksiz girilmesi zorunludur.";
+            return; 
+        }
+
+        Random randomGenerator = new Random();
+        int rastgeleSayi = randomGenerator.Next(1000, 9999);
+        string yil = DateTime.Now.Year.ToString();
+        var pnr = $"OBR-{yil}-{rastgeleSayi}";
+        
+        reservationModel.ReservationCode = pnr;
+        reservationModel.ReservationDate = DateTime.Now;
+
+        var allReservations = await LocalStorage.GetItemAsync<List<Reservation>>("allBusReservations");
+        if (allReservations == null)
+        {
+            allReservations = new List<Reservation>();
+        }
+        allReservations.Add(reservationModel);
+        await LocalStorage.SetItemAsync("allBusReservations", allReservations);
+
+        StateService.ClearState();
+
+        NavigationManager.NavigateTo($"/confirmation/{pnr}");
+    }
+}

@@ -1,0 +1,69 @@
+@using BlazorBusApp.Data
+
+@if (Trip != null)
+{
+    <div class="seat-map-area">
+        <h3>Koltuk Planı (@Trip.BusType)</h3>
+        
+        <div class="legend">
+            <div><span class="seat empty"></span> Boş</div>
+            <div><span class="seat selected"></span> Seçili</div>
+            <div><span class="seat occupied"></span> Dolu</div>
+        </div>
+
+        <div class="seat-map layout-@Trip.BusType.Replace('+', '-')">
+            @for (int i = 1; i <= Trip.Seats; i++)
+            {
+                var currentSeat = i;
+                
+                <div class="seat @GetSeatClass(currentSeat)" 
+                     @onclick="() => HandleSeatClick(currentSeat)">
+                    <span>@currentSeat</span>
+                </div>
+            }
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter]
+    public Trip? Trip { get; set; }
+
+    [Parameter]
+    public List<int> SelectedSeats { get; set; } = new();
+
+    [Parameter]
+    public List<int> LockedSeats { get; set; } = new();
+
+    [Parameter]
+    public EventCallback<int> OnSeatClick { get; set; }
+
+    private async Task HandleSeatClick(int seatNumber)
+    {
+        if (LockedSeats.Contains(seatNumber))
+        {
+            return; 
+        }
+        await OnSeatClick.InvokeAsync(seatNumber);
+    }
+
+    private string GetSeatClass(int seatNumber)
+    {
+        if (Trip == null)
+        {
+            return "empty";
+        }
+
+        if (LockedSeats.Contains(seatNumber))
+        {
+            return "occupied";
+        }
+        
+        if (SelectedSeats.Contains(seatNumber))
+        {
+            return "selected";
+        }
+
+        return "empty";
+    }
+}

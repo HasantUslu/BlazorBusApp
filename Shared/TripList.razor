@@ -1,0 +1,233 @@
+@using BlazorBusApp.Data
+@* Aşağıdaki satır (Dependency Injection): 
+    Program.cs'te tanımladığımız TripService'i bu sayfaya çağırır. 
+    Artık 'TripService' adını kullanarak verileri çekebiliriz.
+*@
+@inject TripService TripService
+
+<h2>Sefer Arama</h2>
+
+<div class="filter-container">
+    
+    <div class="form-group">
+        <label>Nereden:</label>
+        <select @bind="selectedDepartureCity">
+            <option value="">-- Seçiniz --</option>
+            @foreach (var city in departureCities)
+            {
+                <option value="@city">@city</option>
+            }
+        </select>
+    </div>
+    
+    <div class="form-group">
+        <label>Nereye:</label>
+        <select @bind="selectedArrivalCity">
+            <option value="">-- Seçiniz --</option>
+            @foreach (var city in arrivalCities)
+            {
+                <option value="@city">@city</option>
+            }
+        </select>
+    </div>
+    
+    <div class="form-group">
+        <label>Tarih:</label>
+        <input type="date" @bind="selectedDate" />
+    </div>
+
+    <div style="margin-left: auto; text-align: right; align-self: flex-end; padding-bottom: 0.5rem; color: #555;">
+        <strong style="font-size: 0.9rem;">Bugün</strong><br />
+        <span>@currentDateString</span>
+    </div>
+</div>
+
+<div class="trip-list">
+    @if (FilteredTrips == null)
+    {
+        <p>Seferler yükleniyor...</p>
+    }
+    else if (FilteredTrips.Count == 0)
+    {
+        <p>Arama kriterlerinize uygun sefer bulunamadı.</p>
+    }
+    else
+    {
+        var groupedTrips = FilteredTrips
+            .GroupBy(t => t.DepartureTime.Date) // Tarihe göre grupla
+            .OrderBy(g => g.Key);               // Tarihe göre sırala
+
+        @foreach (var dateGroup in groupedTrips)
+        {
+            <h3 style="margin-top: 1.5rem; margin-bottom: 0.5rem; color: #0275d8;">
+                @GetFriendlyDateString(dateGroup.Key)
+            </h3>
+            <hr style="margin-bottom: 1rem;" />
+
+            @foreach (var trip in dateGroup)
+            {
+                <div class="trip-card">
+                    <div class="company-logo">@trip.Company</div>
+                    
+                    <div class="trip-details">
+                        <span class="time">@trip.DepartureTime.ToString("HH:mm")</span>
+                        <span class="cities">@trip.DepartureCity &rarr; @trip.ArrivalCity</span>
+                        <span class="bus-type">@trip.BusType</span>
+                    </div>
+                    
+                    <div class="trip-price">
+                        <strong>@trip.Price.ToString("F2") TL</strong>
+                        
+                        <a href="/trips/@trip.Id/seats" class="btn-select">Koltuk Seç</a>
+                    </div>
+                </div>
+            }
+        }
+    }
+</div>
+
+@code {
+    // --- DEĞİŞKENLER ---
+    
+    // Veritabanından (JSON'dan) gelen tüm ham veriler burada durur.
+    private List<Trip>? allTrips;
+    
+    // Açılır kutuları doldurmak için şehir listeleri.
+    private List<string> departureCities = new List<string>();
+    private List<string> arrivalCities = new List<string>();
+
+    // Kullanıcının seçtiği filtre değerleri.
+    private string selectedDepartureCity = "";
+    private string selectedArrivalCity = "";
+    private DateTime? selectedDate;
+    
+    // Sağ üstte gösterilen bugünün tarihi.
+    private string currentDateString = DateTime.Today.ToString("dd MMMM yyyy");
+
+    // --- SAYFA İLK YÜKLENDİĞİNDE ÇALIŞAN METOT ---
+    protected override async Task OnInitializedAsync()
+    {
+        // Servisten verileri iste (await: verinin gelmesini bekle).
+        allTrips = await TripService.LoadTripsAsync();
+        
+        // Eğer veri geldiyse, şehir listelerini oluştur.
+        if (allTrips != null)
+        {
+            // 1. Kalkış Şehirlerini Bul
+            departureCities = new List<string>();
+            foreach (var trip in allTrips)
+            {
+                // Eğer şehir listede yoksa ekle (Tekrarları önlemek için).
+                if (!departureCities.Contains(trip.DepartureCity))
+                {
+                    departureCities.Add(trip.DepartureCity);
+                }
+            }
+            departureCities.Sort(); // Alfabetik sırala (Adana, Ankara...)
+            
+            // 2. Varış Şehirlerini Bul (Aynı mantık)
+            arrivalCities = new List<string>();
+            foreach (var trip in allTrips)
+            {
+                if (!arrivalCities.Contains(trip.ArrivalCity))
+                {
+                    arrivalCities.Add(trip.ArrivalCity);
+                }
+            }
+            arrivalCities.Sort();
+        }
+    }
+
+    // --- FİLTRELEME MANTIĞI ---
+    // Bu özellik (Property), kullanıcı her filtre değiştirdiğinde otomatik çalışır.
+    // Ham listeyi (allTrips) alır, eler ve sonuç listesini döndürür.
+    private List<Trip>? FilteredTrips
+    {
+        get
+        {
+            // Veri yoksa boş dön.
+            if (allTrips == null) return null;
+
+            // Filtrelenmiş sonuçları koyacağımız boş liste.
+            List<Trip> filteredList = new List<Trip>();
+            
+            // Zaman kontrolleri için bugünü ve şu anı al.
+            DateTime today = DateTime.Today;
+            DateTime now = DateTime.Now;
+
+            // Tüm seferleri tek tek kontrol etmeye başla.
+            foreach (var trip in allTrips)
+            {
+                // Varsayım: Bu seferi listede tutacağız.
+                // Aşağıdaki kurallara takılırsa bunu 'false' yapacağız.
+                bool keepThisTrip = true;
+
+                // KURAL 1: Kalkış Şehri Filtresi
+                // Kullanıcı bir şehir seçmişse ve seferin şehri buna uymuyorsa...
+                if (!string.IsNullOrEmpty(selectedDepartureCity))
+                {
+                    if (trip.DepartureCity != selectedDepartureCity)
+                    {
+                        keepThisTrip = false; // At bunu.
+                    }
+                }
+
+                // KURAL 2: Varış Şehri Filtresi
+                // (Hala listedeyse kontrol et)
+                if (keepThisTrip == true && !string.IsNullOrEmpty(selectedArrivalCity))
+                {
+                    if (trip.ArrivalCity != selectedArrivalCity)
+                    {
+                        keepThisTrip = false; // At bunu.
+                    }
+                }
+
+                // KURAL 3: Tarih Filtresi
+                if (keepThisTrip == true && selectedDate.HasValue)
+                {
+                    if (trip.DepartureTime.Date != selectedDate.Value.Date)
+                    {
+                        keepThisTrip = false; // At bunu.
+                    }
+                }
+                
+                // KURAL 4: Saat Kontrolü (Geçmiş seferleri gizle)
+                if (keepThisTrip == true)
+                {
+                    // Eğer sefer "Bugün" ise...
+                    if (trip.DepartureTime.Date == today)
+                    {
+                        // Ve seferin saati şu andan gerideyse...
+                        if (trip.DepartureTime < now)
+                        {
+                            keepThisTrip = false; // At bunu (Otobüs kaçtı).
+                        }
+                    }
+                }
+                
+                // Tüm kurallardan sağ salim geçtiyse, listeye ekle.
+                if (keepThisTrip == true)
+                {
+                    filteredList.Add(trip);
+                }
+            }
+            
+            // Hazırlanan listeyi ekrana gönder.
+            return filteredList;
+        }
+    }
+
+    // --- YARDIMCI FONKSİYON ---
+    // Tarihi insan diline çevirir.
+    private string GetFriendlyDateString(DateTime dateKey)
+    {
+        var today = DateTime.Today; 
+        var tomorrow = today.AddDays(1); 
+
+        if (dateKey.Date == today) return "Bugün";
+        if (dateKey.Date == tomorrow) return "Yarın";
+        
+        // Diğer günler için normal format: "25 Kasım 2025, Salı"
+        return dateKey.ToString("dd MMMM yyyy, dddd");
+    }
+}

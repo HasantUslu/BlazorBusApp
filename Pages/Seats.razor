@@ -1,0 +1,122 @@
+@page "/trips/{TripId}/seats"
+@using BlazorBusApp.Data
+@inject TripService TripService
+@inject NavigationManager NavigationManager
+@inject BookingStateService StateService 
+@inject Blazored.LocalStorage.ILocalStorageService LocalStorage
+
+@if (trip == null)
+{
+    <p>Sefer bilgisi yükleniyor...</p>
+}
+else
+{
+    <h2>@trip.DepartureCity &rarr; @trip.ArrivalCity</h2>
+    <p>@trip.DepartureTime.ToString("dd.MM.yyyy HH:mm") - @trip.Company</p>
+
+    <div class="seat-checkout-layout">
+        
+        <SeatMap 
+            Trip="trip" 
+            SelectedSeats="selectedSeats" 
+            LockedSeats="lockedSeats"
+            OnSeatClick="ToggleSeatSelection" />
+        
+        <div class="summary-area">
+            <BookingSummary 
+                Trip="trip" 
+                SelectedSeats="selectedSeats" />
+            
+            <button class="btn-continue" 
+                    @onclick="GoToCheckout" 
+                    disabled="@(selectedSeats.Count == 0)">
+                Devam Et
+            </button>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter]
+    public string TripId { get; set; } = ""; 
+
+    private Trip? trip;
+    private List<int> selectedSeats = new List<int>();
+    private List<int> lockedSeats = new List<int>();
+
+    protected override async Task OnInitializedAsync()
+    {
+        trip = await TripService.GetTripByIdAsync(TripId);
+        if (trip == null)
+        {
+            NavigationManager.NavigateTo("/"); 
+            return;
+        }
+
+        lockedSeats.Clear();
+        var allReservations = await LocalStorage.GetItemAsync<List<Reservation>>("allBusReservations");
+        
+        if (allReservations != null)
+        {
+            List<Reservation> bookingsForThisTrip = new List<Reservation>();
+            foreach (var r in allReservations)
+            {
+                if (r.SelectedTrip != null && r.SelectedTrip.Id == TripId)
+                {
+                    bookingsForThisTrip.Add(r);
+                }
+            }
+                
+            foreach (var booking in bookingsForThisTrip)
+            {
+                foreach (int seatNum in booking.SelectedSeatNumbers)
+                {
+                    if (!lockedSeats.Contains(seatNum))
+                    {
+                        lockedSeats.Add(seatNum);
+                    }
+                }
+            }
+        }
+
+        if (StateService.SelectedTrip != null && StateService.SelectedTrip.Id == TripId)
+        {
+            selectedSeats = new List<int>(StateService.SelectedSeats);
+        }
+        else
+        {
+            StateService.ClearState();
+            selectedSeats = new List<int>(); 
+        }
+    }
+
+    private void ToggleSeatSelection(int seatNumber)
+    {
+        if (lockedSeats.Contains(seatNumber))
+        {
+            return;
+        }
+
+        if (selectedSeats.Contains(seatNumber))
+        {
+            selectedSeats.Remove(seatNumber);
+        }
+        else
+        {
+            selectedSeats.Add(seatNumber);
+        }
+    }
+
+    private void GoToCheckout()
+    {
+        if (trip == null)
+        {
+            return;
+        }
+        
+        StateService.SelectedTrip = trip;
+        StateService.SelectedSeats = new HashSet<int>(selectedSeats);
+        
+        NavigationManager.NavigateTo("/checkout"); 
+    }
+}
